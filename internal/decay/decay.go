@@ -139,7 +139,7 @@ func (s System) AgeFromSlope(slope float64) (float64, error) {
 	if slope <= -1 {
 		return 0, fmt.Errorf("a slope of %g cannot come from radiogenic ingrowth", slope)
 	}
-	return slope / s.Lambda, nil
+	return math.Log1p(slope) / s.Lambda, nil
 }
 
 // SlopeFromAge is the slope an isochron of this age has, which is the inverse of
